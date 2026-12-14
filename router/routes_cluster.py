@@ -4,6 +4,7 @@ from fastapi import HTTPException, Query
 
 from .app import app
 from . import _components
+from .config import NODE_CONNECT_TIMEOUT
 
 
 @app.get("/cluster/status")
@@ -38,7 +39,7 @@ def cluster_hot_keys(
             response = requests.get(
                 f"{node}/stats/top-keys",
                 params={"limit": per_node},
-                timeout=1
+                timeout=(NODE_CONNECT_TIMEOUT, 1)
             )
 
             if response.status_code == 200:

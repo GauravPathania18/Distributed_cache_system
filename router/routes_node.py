@@ -25,7 +25,7 @@ from urllib.parse import quote
 
 from .app import app
 from .models import CacheEntry
-from .config import MAX_NODES, NODE_PORT_BASE, TIMEOUT
+from .config import MAX_NODES, NODE_PORT_BASE, NODE_TIMEOUT
 
 
 # ---------------------------------------------------------
@@ -62,7 +62,7 @@ def _forward(port: int, method: str, path: str, **kwargs) -> dict:
     url = f"{_target(port)}{path}"
 
     try:
-        response = requests.request(method, url, timeout=TIMEOUT, **kwargs)
+        response = requests.request(method, url, timeout=NODE_TIMEOUT, **kwargs)
     except requests.RequestException:
         raise HTTPException(
             status_code=502,

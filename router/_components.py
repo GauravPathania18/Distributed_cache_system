@@ -21,7 +21,7 @@ from .config import (
     FAILURE_THRESHOLD,
     RECOVERY_THRESHOLD,
     BOOTSTRAP_STATE,
-    TIMEOUT,
+    NODE_TIMEOUT,
     WARMUP_ENABLED,
     WARMUP_LIMIT,
     WARMUP_RATE_LIMIT,
@@ -66,7 +66,7 @@ node_manager.start_health_monitor()
 # Data-plane client over the cluster.
 distributed_cache = DistributedCache(
     node_manager=node_manager,
-    timeout=TIMEOUT
+    timeout=NODE_TIMEOUT
 )
 
 # Layer 6.3 - cluster-wide hot-key ranking (router view).
@@ -207,7 +207,7 @@ def configure_cluster(
 
     distributed_cache = DistributedCache(
         node_manager=node_manager,
-        timeout=TIMEOUT
+        timeout=NODE_TIMEOUT
     )
 
     hot_keys = HotKeyManager(max_keys=HOTKEY_MAX_KEYS)

@@ -3,7 +3,7 @@ import time
 import requests
 
 from .app import app
-from .config import nodes_from_env
+from .config import NODE_CONNECT_TIMEOUT, nodes_from_env
 from . import _components
 
 
@@ -20,7 +20,7 @@ def _node_snapshot(node: str) -> dict:
 
     try:
 
-        response = requests.get(f"{node}/stats", timeout=2)
+        response = requests.get(f"{node}/stats", timeout=(NODE_CONNECT_TIMEOUT, 2))
 
         if response.status_code != 200:
 
@@ -41,7 +41,7 @@ def _node_snapshot(node: str) -> dict:
         response = requests.get(
             f"{node}/stats/window",
             params={"limit": 5},
-            timeout=2
+            timeout=(NODE_CONNECT_TIMEOUT, 2)
         )
 
         if response.status_code == 200:

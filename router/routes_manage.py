@@ -31,6 +31,7 @@ from .config import (
     MAX_NODES,
     NODE_PORT_BASE,
     NODE_CAPACITY,
+    NODE_CONNECT_TIMEOUT,
     NODE_START_TIMEOUT,
 )
 
@@ -58,7 +59,7 @@ def _node_stats(url: str):
     """Best-effort /stats snapshot (doubles as a liveness probe)."""
 
     try:
-        response = requests.get(f"{url}/stats", timeout=1)
+        response = requests.get(f"{url}/stats", timeout=(NODE_CONNECT_TIMEOUT, 1))
         if response.status_code == 200:
             return response.json()
     except requests.RequestException:

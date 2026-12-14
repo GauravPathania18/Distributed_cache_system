@@ -18,6 +18,17 @@ HEALTH_INTERVAL = 2
 FAILURE_THRESHOLD = 3
 TIMEOUT = 2
 
+# Connect timeout for router -> node calls, separate from TIMEOUT (the
+# read timeout). On Windows a connect to a crashed node's closed port
+# is not refused at once: it retries until the timeout, so with a
+# single 2 s timeout every read touching a dead node stalled 2 s until
+# the health monitor marked it FAILED. A live local node accepts in
+# well under a millisecond, so 0.5 s only cuts the dead-node wait;
+# slow-but-alive work (bulk writes, prefix flushes) keeps the full
+# TIMEOUT to answer.
+NODE_CONNECT_TIMEOUT = float(os.environ.get("NODE_CONNECT_TIMEOUT", "0.5"))
+NODE_TIMEOUT = (NODE_CONNECT_TIMEOUT, TIMEOUT)
+
 # Layer 6.1 - node lifecycle
 RECOVERY_THRESHOLD = int(os.environ.get("RECOVERY_THRESHOLD", "2"))
 BOOTSTRAP_STATE = os.environ.get("CLUSTER_BOOTSTRAP_STATE", "starting")
