@@ -41,11 +41,17 @@ datasets/
 /DCS_research
 
 # ---------------------------------------------------------------------------
-# Capstone report artifacts. Everything below is produced for the written
-# report (drafts, exports, backups, screenshots, generated figures, bench
-# scripts and their JSON results) and is deliberately never committed.
+# Documents. Every non-code document lives under docs/ and is deliberately
+# never committed:
+#   docs/dcs/report/        capstone report drafts and exports
+#   docs/dcs/presentation/  DCS deck (.pptx/.pdf) and its source slides
+#   docs/dcs/reference/     earlier reports used as reference
+#   docs/apex/seminar/      APEX seminar reports and decks
+#   docs/tools/             builder and bench scripts, figures, screenshots
 # ---------------------------------------------------------------------------
+/docs/
+
+# Stray report exports dropped in the repository root
 /DCS_Capstone_Report_*.docx
 /DCS_Capstone_Report_*.pdf
 /PersonalLLM_Capstone_Report_*.docx
-/_report_bench/
